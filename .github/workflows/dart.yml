@@ -14,7 +14,7 @@ jobs:
         sdk: [2.12.0, 2.19.4, stable]
 
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v7
 
       - uses: dart-lang/setup-dart@v1
         with:
