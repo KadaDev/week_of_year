@@ -1,3 +1,13 @@
+# Unreleased
+
+Add `weekYear`, the ISO 8601 week-based year that `weekOfYear` belongs to.
+
+Add a function `dateTimeUtcFromWeekNumber()`, a UTC version of `dateTimeFromWeekNumber()`.
+
+Make `weekOfYear` faster, especially for dates around the new year.
+
+Fix the wrong date in the README example.
+
 # [2.2.0](https://github.com/KadaDev/week_of_year/tree/v2.2.0) (2023-07-30)
 
 Add a function `dateTimeFromWeekNumber()` which can be used to create a DateTime from year, ISO week number and an optional week day.

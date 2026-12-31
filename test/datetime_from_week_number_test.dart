@@ -5,26 +5,26 @@ void t(int year, List<DateTime> expectations) {
   group('$year', () {
     test('w1 monday', () {
       expect(
-        expectations[0],
         dateTimeFromWeekNumber(year, 1, DateTime.monday),
+        expectations[0],
       );
     });
     test('w10 thursday', () {
       expect(
-        expectations[1],
         dateTimeFromWeekNumber(year, 10, DateTime.thursday),
+        expectations[1],
       );
     });
     test('w52 saturday', () {
       expect(
-        expectations[2],
         dateTimeFromWeekNumber(year, 52, DateTime.saturday),
+        expectations[2],
       );
     });
     test('w53 wednesday', () {
       expect(
-        expectations[3],
         dateTimeFromWeekNumber(year, 53, DateTime.wednesday),
+        expectations[3],
       );
     });
   });
@@ -62,5 +62,29 @@ void main() {
       DateTime(2024, 12, 28),
       DateTime(2025, 01, 01),
     ]);
+    test('defaults to monday', () {
+      expect(dateTimeFromWeekNumber(2023, 13), DateTime(2023, 3, 27));
+    });
+    test('underflows to the preceding year', () {
+      expect(dateTimeFromWeekNumber(2023, 0), DateTime(2022, 12, 26));
+    });
+  });
+
+  group('dateTimeUtcFromWeekNumber', () {
+    test('returns UTC', () {
+      expect(
+        dateTimeUtcFromWeekNumber(2023, 13, DateTime.tuesday),
+        DateTime.utc(2023, 3, 28),
+      );
+    });
+    test('defaults to monday', () {
+      expect(dateTimeUtcFromWeekNumber(2023, 13), DateTime.utc(2023, 3, 27));
+    });
+    test('overflows to the following year', () {
+      expect(dateTimeUtcFromWeekNumber(2023, 53), DateTime.utc(2024, 1, 1));
+    });
+    test('underflows to the preceding year', () {
+      expect(dateTimeUtcFromWeekNumber(2023, 0), DateTime.utc(2022, 12, 26));
+    });
   });
 }
