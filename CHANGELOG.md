@@ -1,4 +1,4 @@
-# Unreleased
+# [2.3.0](https://github.com/KadaDev/week_of_year/tree/v2.3.0) (2026-12-31)
 
 Add `weekYear`, the ISO 8601 week-based year that `weekOfYear` belongs to.
 
