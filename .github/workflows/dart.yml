@@ -11,7 +11,9 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        sdk: [2.12.0, 2.19.4, stable]
+        # 2.12.0 is the oldest version allowed by pubspec.yaml, 2.19 is the last
+        # Dart 2 release. Quoted since YAML would read 3.10 as 3.1.
+        sdk: ["2.12.0", "2.19", "3.0", "3.10", "stable"]
 
     steps:
       - uses: actions/checkout@v7
